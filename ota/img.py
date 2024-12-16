@@ -38,6 +38,7 @@ class Compose:
         os.makedirs(self.compose_dir, exist_ok=True)
         self.file = os.path.join(self.compose_dir, 'compose.yaml')
     def create(self,img):
+        run_shell_cmd(f'docker pull {img}')
         self.write(img)
         run_shell_cmd(f'cd {self.compose_dir} && docker-compose -f compose.yaml up -d')
     def write(self,img):
