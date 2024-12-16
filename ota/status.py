@@ -92,6 +92,15 @@ class SlaveNode:
             print(f'{id}: {val}')
         else:
             print(f'id:{id} is not exist')
+
+class JsonMgr:
+    def __init__(self):
+        self.dir = '/opt/sunflower/publish/mqtt/'
+    def remove(self):
+        try:
+            run_shell_cmd(f'rm {self.dir}*')
+        except Exception as e:
+            print(f'JsonMgr::remove except e:{e}')
 lp=LpTyper()
 @lp.add
 def show_slave():
@@ -105,10 +114,15 @@ def modify_slave(id:int):
 @lp.add
 def show_slave_id(id:int):
     SlaveNode().show_id(id)
-
 @lp.add
 def show_db():
     SqlClient().print_all()
+@lp.add
+def clear_all():
+    JsonMgr().remove()
+    SqlClient().clean_all()
+    clear_slave()
+
 
 if __name__ == "__main__":
     lp.exec(*sys.argv[1:])
