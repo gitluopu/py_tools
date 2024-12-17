@@ -38,7 +38,7 @@ def create(img:str):
     run_shell_cmd(f'docker run --rm -i '
      f'-v /opt/sunflower:/opt/sunflower '
      f'-v /var/run/docker.sock:/var/run/docker.sock '
-     f'{cmd_img} upgrade_self_new '
+     f'{cmd_img} upgrade-self-new '
      f'--img={img} '
      )
 
