@@ -35,7 +35,7 @@ lp=LpTyper()
 @lp.add
 def create(img:str):
     cmd_img = f'mogohub.tencentcloudcr.com/public/deploy-agent:v2.0.0_release-arm64'
-    run_shell_cmd(f'docker pull {cmd_img}')
+    run_shell_cmd(f'docker pull {img}')
     run_shell_cmd(f'docker run --rm -i '
      f'-v /opt/sunflower:/opt/sunflower '
      f'-v /var/run/docker.sock:/var/run/docker.sock '
