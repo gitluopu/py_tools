@@ -43,6 +43,15 @@ def create(img:str):
      f'--img={img} '
      )
 
+@lp.add
+def show_version():
+    cmd_img = f'mogohub.tencentcloudcr.com/public/deploy-agent:v2.0.1_release-arm64'
+    run_shell_cmd(f'docker pull {cmd_img}')
+    run_shell_cmd(f'docker run --rm -i '
+     f'-v /opt/sunflower:/opt/sunflower '
+     f'-v /var/run/docker.sock:/var/run/docker.sock '
+     f'{cmd_img} lpcmd-show-version '
+     )
 if __name__ == "__main__":
     lp.exec(*sys.argv[1:])
 
