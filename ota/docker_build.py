@@ -1,0 +1,19 @@
+FROM ubuntu:20.04
+
+docker tag ubuntu:20.04 mogohub.tencentcloudcr.com/public/deploy-agent:road_base_1.0.0
+
+docker push  mogohub.tencentcloudcr.com/public/deploy-agent:road_base_1.0.0
+
+
+docker run -it --name road_deploy_build mogohub.tencentcloudcr.com/public/deploy-agent:road_base_1.0.0 bash
+
+docker commit road_deploy_build mogohub.tencentcloudcr.com/public/deploy-agent:road_base_build_1.0.0
+
+docker push mogohub.tencentcloudcr.com/public/deploy-agent:road_base_build_1.0.0
+
+
+
+ docker exec -i Myflow-MAKE_88048 bash -c set -ex && [ -f /opt/ros/melodic/setup.bash ] && source /opt/ros/melodic/setup.bash || source /opt/ros/noetic/setup.bash && && if [ 0 != 0 ] ; then exit 1; fi
+
+ip=172.30.13.14
+mac=48:b0:2d:2f:ef:ff
