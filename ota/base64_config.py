@@ -34,6 +34,7 @@ services:
       VEHICLE_MONITOR: '/autocar/vehicle_monitor'
 """
 
-c1 = b64encode(config)
+c1 = b64encode(config.encode())
 c = b64decode(c1).decode()
-print(c)
+# print(c)
+print(c1)
