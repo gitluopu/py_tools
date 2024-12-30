@@ -47,7 +47,7 @@ def run_shell_cmd(cmd:str):
 
 
 def create_test():
-    c = b64encode(config.encode())
+    c = b64encode(config.encode()).decode()
     img = f'mogohub.tencentcloudcr.com/public/deploy-agent:v2.0.1_release-arm64'
     cmd_img = f'mogohub.tencentcloudcr.com/public/deploy-agent:v2.0.0_release-arm64'
     run_shell_cmd(f'docker pull {img}')
