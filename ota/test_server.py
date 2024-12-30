@@ -12,7 +12,7 @@ config = """
 version: "3.9"
 services:
   default:
-    image: mogohub.tencentcloudcr.com/public/deploy-agent:v1.9.0_release-arm64
+    image: mogohub.tencentcloudcr.com/public/deploy-agent:v2.0.1_release-arm64
     stdin_open: true
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock"
