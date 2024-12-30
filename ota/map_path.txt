@@ -1,0 +1,9 @@
+1.该值为false时，认为这个是新旧路径兼容方案
+2.该值为true时，认为这个是新路径方案
+3.该值为空时，老版本路径
+
+mqtt:
+url:tcp://152.136.10.223:1883
+client-id:server-
+username: titan
+password: mogo#zhida010
