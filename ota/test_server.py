@@ -36,8 +36,8 @@ services:
       AUTOPILOT_STATE: '/autocar/autopilot_state/autopilot_state'
       SYSTEM_HOST: '/autocar/autopilot_state/system_master_host'
       VEHICLE_MONITOR: '/autocar/vehicle_monitor'
-      IS_USE_TEST_SERVER: 'True'
 """
+#IS_USE_TEST_SERVER: 'True'
 def run_shell_cmd(cmd:str):
     print(cmd)
     process = subprocess.Popen(cmd, shell=True, stdout=sys.stdout, stderr=sys.stderr)
