@@ -53,5 +53,6 @@ def show_version():
      f'{cmd_img} lpcmd-show-version '
      )
 if __name__ == "__main__":
-    lp.exec(*sys.argv[1:])
+    lp.exec('create','mogohub.tencentcloudcr.com/public/deploy-agent:v2.0.1_release-arm64')
+    # lp.exec(*sys.argv[1:])
 
