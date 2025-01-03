@@ -17,3 +17,21 @@ docker push mogohub.tencentcloudcr.com/public/deploy-agent:road_base_build_1.0.0
 
 ip=172.30.13.14
 mac=48:b0:2d:2f:ef:ff
+
+
+dev_ota-master_241231_2.0.3
+
+mogohub.tencentcloudcr.com/service/mydeploy-agent:ota-master_Deploy_master_2.0.3_1_1_20250102_dev
+
+docker run -it --name my_container mogohub.tencentcloudcr.com/service/mydeploy-agent:ota-master_Deploy_master_2.0.3_1_1_20250102_dev bash
+
+docker run -it --name my_container mogohub.tencentcloudcr.com/public/deploy-agent:v1.0.0_release-arm64 bash
+
+
+docker run -it --name my_container --entrypoint /bin/bash mogohub.tencentcloudcr.com/public/deploy-agent:v1.0.0_release-arm64
+docker run -it --name my_container --entrypoint /bin/bash mogohub.tencentcloudcr.com/service/mydeploy-agent:ota-master_Deploy_master_2.0.3_1_1_20250102_dev
+
+docker run -it --name my_container mogohub.tencentcloudcr.com/public/deploy-agent:road_base_build_1.0.0 /bin/bash
+
+ssm基础镜像
+mogohub.tencentcloudcr.com/op/autocar-basic:jetson5.1.3-noetic-20241203

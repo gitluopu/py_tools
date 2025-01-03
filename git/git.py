@@ -58,4 +58,5 @@ def clone(proj:str,branch:str):
 def print_cmd(proj:str,branch:str):
     Git().print_cmd(proj,branch)
 if __name__ == "__main__":
-    lp.exec(*sys.argv[1:])
+    print_cmd('custom','master')
+    # lp.exec(*sys.argv[1:])
