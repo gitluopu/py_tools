@@ -21,6 +21,9 @@ docker run -it --name my_container --entrypoint /bin/bash mogohub.tencentcloudcr
 
 docker run -it --name my_container mogohub.tencentcloudcr.com/public/deploy-agent:road_base_build_1.0.0 /bin/bash
 
+ssm基础镜像
+mogohub.tencentcloudcr.com/op/autocar-basic:jetson5.1.3-noetic-20241203
+
 # ota路测支持
 # 50%
 # 1.5天
