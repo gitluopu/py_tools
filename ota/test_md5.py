@@ -7,6 +7,7 @@ import hashlib
 #             'vehicleConfSn': 'JLSHA63666D'
 #         }
 
+
 def get_file_md5(file_path: str) -> str:
     with open(file_path, 'rb') as f:
         md5_hash = hashlib.md5()
