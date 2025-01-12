@@ -17,6 +17,7 @@ else:
 
 
 
+
 print(f'end')
 
 docker run -d -i --net=host -v /root/.ssh-bianyi:/root/.ssh -v /data1/make-src/CAR/mydeploy-agent:/make-src -v /data1/make-data/CAR/mydeploy-agent_88962:/data -w /home/mogo/catkin_ws --name Myflow-MAKE_88962 mogohub.tencentcloudcr.com/op/autocar-basic:jetson5.1.3-noetic-20241203 bash
