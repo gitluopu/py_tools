@@ -58,5 +58,5 @@ def clone(proj:str,branch:str):
 def print_cmd(proj:str,branch:str):
     Git().print_cmd(proj,branch)
 if __name__ == "__main__":
-    print_cmd('deploy','dev_ota-master_250102_2.0.1')
+    print_cmd('deploy','dev_1.9.6_https')
     # lp.exec(*sys.argv[1:])
