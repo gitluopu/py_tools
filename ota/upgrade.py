@@ -1,8 +1,10 @@
 import os
 import sys
 from pathlib import Path
+p = str(Path(__file__).parent)
+print(p)
+sys.path.append(p)
 
-sys.path.append(Path(__file__).parent.absolute()) 
 from util.shell_helper import run_shell_cmd
 
 if __name__ == '__main__':
