@@ -1,0 +1,1 @@
+docker run -it --name my_container --entrypoint /bin/bash mogohub.tencentcloudcr.com/public/deploy-agent:base_2.0_arm64

@@ -1,0 +1,1 @@
+docker commit my_container mogohub.tencentcloudcr.com/public/deploy-agent:base_2.0_arm64
