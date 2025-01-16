@@ -42,7 +42,7 @@ services:
 """
 
 if __name__ == "__main__":
-    img = 'mogohub.tencentcloudcr.com/public/deploy-agent:v2.0.1_release-arm64'
+    img = 'mogohub.tencentcloudcr.com/public/deploy-agent:v1.9.6_release-arm64'
     s = make_compose(img,False)
     p = Path('/tmp/deploy-agent')
     p.mkdir(exist_ok=True)
