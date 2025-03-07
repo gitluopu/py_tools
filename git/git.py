@@ -32,8 +32,9 @@ class LpTyper:
 class Git:
     def __init__(self):
         self.project = {
-            'custom':'http://gitlab.zhidaoauto.com/autopilot/autopilot_L3/custom.git',
-            'deploy':'http://gitlab.zhidaoauto.com/ee/ee/mydeploy-agent.git'
+            'custom':'http://gitlab.zhidaoauto.com/autopilot/autopilot_L3/custom.git', #https://gitlab.zhidaoauto.com/autopilot/autopilot_L3/custom/tree/master
+            'deploy':'http://gitlab.zhidaoauto.com/ee/ee/mydeploy-agent.git', 
+            'system':'http://gitlab.zhidaoauto.com/autopilot/autopilot_L3/system.git'
         }
     def clone(self,proj:str,branch:str):
         addr = self.project.get(proj)
@@ -58,5 +59,5 @@ def clone(proj:str,branch:str):
 def print_cmd(proj:str,branch:str):
     Git().print_cmd(proj,branch)
 if __name__ == "__main__":
-    print_cmd('deploy','dev_1.9.6_https')
+    print_cmd('custom','master')
     # lp.exec(*sys.argv[1:])
