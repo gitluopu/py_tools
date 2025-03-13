@@ -1,0 +1,28 @@
+# Field:time: 1741673993265
+# Field:time_str: 2025-03-11 14:19:53
+# Field:release_id: 24562
+version: '3.9' # optional since v1.27.0
+services:
+  default:
+    image: mogohub.tencentcloudcr.com/autocar/data-customization-jp513:data-customization-jp513_RoboX_RoboX_2.0.0_2_8_20250312_dev
+    entrypoint: "tail -f /dev/null"
+    stdin_open: true
+    restart: always
+    network_mode: host
+    privileged: true
+    runtime: nvidia
+    volumes:
+      - /dev:/dev
+      - /data/autocar:/home/mogo/data
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              # count: 1
+              capabilities:
+                - gpu
+                - utility
