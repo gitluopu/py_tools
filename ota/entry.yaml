@@ -4,7 +4,7 @@
 version: '3.9' # optional since v1.27.0
 services:
   default:
-    image: mogohub.tencentcloudcr.com/autocar/data-customization-jp513:data-customization-jp513_RoboX_RoboX_2.0.0_2_8_20250312_dev
+    image: mogohub.tencentcloudcr.com/autocar/data-customization-jp513:data-customization-jp513_RoboX_RoboX_2.0.0_2_9_20250313_dev
     entrypoint: "tail -f /dev/null"
     stdin_open: true
     restart: always
