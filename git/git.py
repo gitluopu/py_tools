@@ -34,7 +34,8 @@ class Git:
         self.project = {
             'custom':'http://gitlab.zhidaoauto.com/autopilot/autopilot_L3/custom.git', #https://gitlab.zhidaoauto.com/autopilot/autopilot_L3/custom/tree/master
             'deploy':'http://gitlab.zhidaoauto.com/ee/ee/mydeploy-agent.git', 
-            'system':'http://gitlab.zhidaoauto.com/autopilot/autopilot_L3/system.git'
+            'system':'http://gitlab.zhidaoauto.com/autopilot/autopilot_L3/system.git',
+            'myserver':'http://gitlab.zhidaoauto.com/luopu/myserver.git'
         }
     def clone(self,proj:str,branch:str):
         addr = self.project.get(proj)
@@ -59,5 +60,5 @@ def clone(proj:str,branch:str):
 def print_cmd(proj:str,branch:str):
     Git().print_cmd(proj,branch)
 if __name__ == "__main__":
-    print_cmd('custom','master')
+    print_cmd('myserver','master')
     # lp.exec(*sys.argv[1:])
