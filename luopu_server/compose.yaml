@@ -1,0 +1,37 @@
+# Field:time: 1734506353317
+# Field:time_str: 2024-12-18 15:19:13
+# Field:release_id: 21212
+ 
+version: "3.9"
+services:
+  default:
+    image: mogohub.tencentcloudcr.com/public/deploy-agent:base_2.0_arm64
+    container_name: luopu_server
+    stdin_open: true
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "/usr/bin/docker:/usr/bin/docker"
+      - "/opt/sunflower:/opt/sunflower"
+      - "/data/autocar:/autocar"
+      - "/data/deploy-agent:/deploy-agent"
+      - "/data/deploy-agent/sdk:/passport_log"
+      - "/data/nps-agent:/nps-agent"
+      - "/data/ota:/ota"
+      - "/data/ota/cert:/opt/sdk/src/Cert"
+      - "/opt/ros/melodic/bin:/ros"
+    network_mode: host
+    restart: always
+    privileged: true
+    runtime: nvidia
+    command: ["tail","-f","/dev/null"]
+    ports:
+      - "3666:3666"
+    environment:
+      SUNFLOWER_HOME: '/opt/sunflower'
+      AUTOPILOT_STATE: '/autocar/autopilot_state/autopilot_state'
+      SYSTEM_HOST: '/autocar/autopilot_state/system_master_host'
+      VEHICLE_MONITOR: '/autocar/vehicle_monitor'
+      SDK_HOME: '/opt/sdk/src'
+      ENV_VARIABLE: 'release'
+      DB_POSITION: '/deploy-agent/'
+      DEPLOY_URL: 'https://mygateway.zhidaozhixing.com/api/artifact'
