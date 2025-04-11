@@ -1,0 +1,29 @@
+# Field:time: 1740369005282 
+# Field:time_str: 2025-02-24 11:50:05 
+# Field:release_id: 23820 
+version: '3.9' # optional since v1.27.0
+services:
+  default:
+    image: mogohub.tencentcloudcr.com/autocar/jinlv:MAP_RoboBus_B1_4.6.0_5_27_20241024_dev
+    container_name: luopu_bus460
+    stdin_open: true
+    restart: always
+    network_mode: host
+    privileged: true
+    runtime: nvidia
+    volumes:
+      - /dev:/dev
+      - /data/autocar:/home/mogo/data
+      - /data/ota/cert:/ota/cert
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              # count: 1
+              capabilities:
+                - gpu
+                - utility
