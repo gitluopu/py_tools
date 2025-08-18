@@ -5,8 +5,9 @@
 version: "3.9"
 services:
   default:
-    image: mogohub.tencentcloudcr.com/public/deploy-agent:base_2.0_arm64
-    container_name: luopu_server
+    image: mogohub.tencentcloudcr.com/public/luopu-server:base_1.0_arm64
+    entrypoint: "bash /root/mogo_web1/start_services.sh"
+    container_name: luopu_server1
     stdin_open: true
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock"
@@ -23,9 +24,6 @@ services:
     restart: always
     privileged: true
     runtime: nvidia
-    command: ["tail","-f","/dev/null"]
-    ports:
-      - "3666:3666"
     environment:
       SUNFLOWER_HOME: '/opt/sunflower'
       AUTOPILOT_STATE: '/autocar/autopilot_state/autopilot_state'
